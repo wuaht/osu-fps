@@ -92,6 +92,8 @@ namespace osu.Game.Rulesets.Fposu.UI
                     HintText = FposuStrings.MouseDpiDescription,
                     Current = dpi,
                     KeyboardStep = 50,
+                    // like the cursor sensitivity of osu!, as the slider would otherwise write to its already disabled bindable on load and crash.
+                    TransferValueOnCommit = true,
                 }),
                 cmPer360Item = new SettingsItemV2(new FormSliderBar<double>
                 {
@@ -99,6 +101,7 @@ namespace osu.Game.Rulesets.Fposu.UI
                     HintText = FposuStrings.CmPer360Description,
                     Current = cmPer360,
                     KeyboardStep = 0.1f,
+                    TransferValueOnCommit = true,
 #if SLOP
                     MaxDecimalDigits = 6,
 #else
@@ -112,6 +115,7 @@ namespace osu.Game.Rulesets.Fposu.UI
                     HintText = FposuStrings.GameSensitivityDescription,
                     Current = gameSensitivity,
                     KeyboardStep = 0.01f,
+                    TransferValueOnCommit = true,
 #if SLOP
                     MaxDecimalDigits = 3,
 #endif
