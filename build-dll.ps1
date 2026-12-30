@@ -2,7 +2,7 @@
 #
 # Usage:
 #   ./build-dll.ps1            # build bin/osu.Game.Rulesets.Fposu.dll
-#   ./build-dll.ps1 -Install   # also copy it into the rulesets folder of official osu!lazer (%AppData%\osu\rulesets)
+#   ./build-dll.ps1 -Install   # also copy it into the rulesets folder of official osu!lazer (%AppData%\osu\rulesets, or ~/.local/share/osu/rulesets on Linux)
 
 param(
     [switch]$Install
@@ -32,7 +32,9 @@ Write-Host "Built $(Join-Path $outputDir $dll.Name)" -ForegroundColor Green
 
 if ($Install)
 {
-    $rulesetsDir = Join-Path $env:APPDATA 'osu/rulesets'
+    # %AppData% on Windows, $XDG_DATA_HOME or ~/.local/share on Linux.
+    $dataDir = if ($env:APPDATA) { $env:APPDATA } elseif ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { Join-Path $HOME '.local/share' }
+    $rulesetsDir = Join-Path $dataDir 'osu/rulesets'
     New-Item -ItemType Directory -Force $rulesetsDir | Out-Null
     Copy-Item $dll.FullName $rulesetsDir -Force
     Write-Host "Installed to $rulesetsDir (restart osu!lazer to load it)" -ForegroundColor Green
